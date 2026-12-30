@@ -1,0 +1,69 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function expectedWeight(fieldKey) {
+      return ({
+        'deliverables': 3,
+        'deadline': 3,
+        'definition_of_done': 3,
+        'features': 2,
+        'content_owner': 2,
+        'budget': 2,
+        'design': 1,
+        'hosting': 1
+      }).get(fieldKey, -1);
+    }
+
+    match /users/{userId}/projects/{projectId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.ownerUid == userId
+        && request.resource.data.id == projectId
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 200
+        && request.resource.data.originalRequest is string
+        && request.resource.data.originalRequest.size() <= 50000
+        && request.resource.data.ambiguityScore is number
+        && request.resource.data.ambiguityScore >= 0
+        && request.resource.data.ambiguityScore <= 100
+        && request.resource.data.updatedAt is string;
+
+      match /items/{fieldKey} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && expectedWeight(fieldKey) > 0
+          && request.resource.data.weight == expectedWeight(fieldKey)
+          && request.resource.data.status in ['Confirmed', 'Unclear', 'Missing']
+          && request.resource.data.edited is bool;
+      }
+
+      match /replies/{replyId} {
+        allow read, delete: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && request.resource.data.projectId == projectId
+          && request.resource.data.replyText is string
+          && request.resource.data.replyText.size() > 0
+          && request.resource.data.replyText.size() <= 20000;
+        allow update: if false;
+      }
+
+      match /evidence/{evidenceId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.projectId == projectId
+          && request.resource.data.sourceType in ['original_request', 'client_reply']
+          && request.resource.data.verificationStatus in ['verified', 'unverified', 'needs_review'];
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
