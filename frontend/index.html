@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BriefReady turns vague client project requests into clear, honest project briefs—highlighting confirmed requirements, unclear wording, missing decisions, and prioritized client questions.">
+  <title>BriefReady — Know what's agreed before you build</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234338CA'/%3E%3Crect x='6' y='6' width='20' height='20' rx='2.5' transform='rotate(-4 16 16)' fill='%23F4F2EA'/%3E%3Cpath d='M11 16.5l3.2 3.4 6.8-7.4' fill='none' stroke='%234338CA' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/colors-and-fonts.css">
+  <link rel="stylesheet" href="styles/main.css?v=3">
+  <link rel="stylesheet" href="styles/components.css?v=5">
+  <link rel="stylesheet" href="styles/guided-tour.css?v=1">
+  <link rel="stylesheet" href="styles/animations.css">
+  <link rel="stylesheet" href="styles/responsive.css?v=3">
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body data-page="landing">
+
+  <!-- Navigation Bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand-link" aria-label="BriefReady Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+              <rect x="4" y="4" width="20" height="20" rx="2.5" transform="rotate(-4 14 14)" fill="#F4F2EA"/>
+              <path d="M9.5 14.5l3.1 3.3 6.4-7.2" stroke="#4338CA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">BriefReady<svg class="brand-check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4.2 8.5-9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </div>
+
+      <!-- Segmented Section Toggle Bar -->
+      <nav class="nav-toggle-bar nav-toggle-bar--desktop-only" aria-label="Section switcher">
+        <a href="#overview" class="nav-toggle-item is-active">Overview</a>
+        <a href="#how-it-works" class="nav-toggle-item">How It Works</a>
+        <a href="#features" class="nav-toggle-item">Features</a>
+        <a href="#benefits" class="nav-toggle-item">Benefits</a>
+        <a href="team.html" class="nav-toggle-item">Team</a>
+      </nav>
+
+      <!-- Right Action Controls -->
+      <div class="header-actions header-actions--desktop">
+        <button type="button" class="btn btn-ghost btn-sm gt-launch-btn" data-take-tour>
+          <i data-lucide="compass" class="icon-sm" aria-hidden="true"></i>
+          <span>Take a Tour</span>
+        </button>
+        <a href="brief.html" class="btn btn-editor-highlight btn-sm">
+          <i data-lucide="file-edit" class="icon-sm" aria-hidden="true"></i>
+          <span>Brief Editor</span>
+        </a>
+        <a href="workspace.html" class="btn btn-primary btn-sm">
+          <span>Create Your Brief</span>
+          <i data-lucide="arrow-right" class="icon-sm" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+        <i data-lucide="menu" class="icon-md" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
+      <a href="#overview" class="nav-link">Overview</a>
+      <a href="#how-it-works" class="nav-link">How It Works</a>
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#benefits" class="nav-link">Benefits</a>
+      <a href="workspace.html" class="nav-link">Workspace</a>
+      <a href="brief.html" class="nav-link">Editable Brief</a>
+      <a href="team.html" class="nav-link">Team</a>
+      <button type="button" class="btn btn-secondary" data-take-tour style="margin-top: 4px;">Take a Tour</button>
+      <a href="workspace.html" class="btn btn-primary" style="margin-top: 6px;">Create Your Brief</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero Section (Wavora-Inspired Topographic Intelligence Deck) -->
+    <section id="overview" class="hero-section paper-grid-bg">
+      <div class="container">
+
+        <!-- Editorial Two-Tone Headline + Top Action Row -->
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 18px;">
+          <div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px;">
+            <span class="wavora-live-banner">
+              <span class="live-beacon" aria-hidden="true"></span>
+              <span>Live Engine Ready · Paste any messy client message to extract verified scope in seconds</span>
+            </span>
+            <h1 class="display-lg" style="letter-spacing: -0.04em;">
+              Know what's agreed,<br>
+              <span class="text-gradient">before you build.</span>
+            </h1>
+          </div>
+
+          <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px;">
+            <div class="hero-actions">
+              <a href="workspace.html" class="btn btn-primary btn-lg">
+                <span>Create Your Brief</span>
+                <i data-lucide="arrow-right" class="icon-md" aria-hidden="true"></i>
+              </a>
+              <a href="workspace.html?sample=ecommerce" class="btn btn-secondary btn-lg">
+                <i data-lucide="file-text" class="icon-sm" aria-hidden="true"></i>
+                <span>Try Sample Request</span>
+              </a>
+            </div>
+            <div class="hero-trust-row" style="border-top: 0; padding-top: 0;">
+              <span class="hero-trust-item">
+                <i data-lucide="shield-check" class="icon-sm" style="color: var(--color-confirmed);" aria-hidden="true"></i>
+                <span>No guessed details</span>
+              </span>
+              <span class="hero-trust-item">
+                <i data-lucide="quote" class="icon-sm" style="color: var(--color-on-surface);" aria-hidden="true"></i>
+                <span>Direct quotes</span>
+              </span>
+              <span class="hero-trust-item">
+                <i data-lucide="database" class="icon-sm" style="color: var(--color-on-surface-variant);" aria-hidden="true"></i>
+                <span>Saved to database</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wavora Stage: Left 3D Topographic Ambiguity Terrain + Right Stacked Brief Deck -->
+        <div class="wavora-hero-stage">
+
+          <!-- Left: 3D Topographic Trend / Ambiguity Landscape -->
+          <div class="wavora-landscape-panel spotlight-surface">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+              <div style="display: flex; flex-direction: column; gap: 2px;">
+                <span class="label-sm" style="color: var(--color-on-surface-variant); text-transform: uppercase; letter-spacing: 0.08em;">Ambiguity Radar</span>
+                <span class="body-md">Live scope risk topography across every client clause</span>
+              </div>
+              <span class="mono-badge" style="background: #FFFFFF;">AUTO ROUTER · LEVEL 1–3</span>
+            </div>
+
+            <div class="wavora-terrain-wrap">
+              <svg class="wavora-terrain-svg" viewBox="0 0 720 240" preserveAspectRatio="none" aria-label="3D Ambiguity Topography">
+                <defs>
+                  <linearGradient id="wavoraHotPeak" x1="0" y1="1" x2="0.4" y2="0">
+                    <stop offset="0%" stop-color="#FCD2B5" />
+                    <stop offset="32%" stop-color="#FF7D54" />
+                    <stop offset="72%" stop-color="#E91E78" />
+                    <stop offset="100%" stop-color="#C8105E" />
+                  </linearGradient>
+                  <linearGradient id="wavoraStonePeak" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0%" stop-color="#BEC3C6" />
+                    <stop offset="60%" stop-color="#DBE2E9" />
+                    <stop offset="100%" stop-color="#FFFFFF" />
+                  </linearGradient>
+                  <filter id="wavoraGlow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#E91E78" flood-opacity="0.22" />
+                  </filter>
+                </defs>
+
+                <!-- Background Monochrome Calm Peaks (Mode 1 Clear Scope) -->
+                <path d="M 330 232 C 390 232, 415 110, 468 110 C 520 110, 545 232, 605 232 Z" fill="url(#wavoraStonePeak)" opacity="0.92" />
+                <path d="M 465 232 C 525 232, 558 64, 616 64 C 670 64, 690 232, 725 232 Z" fill="url(#wavoraStonePeak)" opacity="0.95" />
+                <path d="M 356 205 C 405 182, 435 130, 468 130 C 500 130, 535 182, 578 205" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1" />
+                <path d="M 378 184 C 415 162, 442 146, 468 146 C 494 146, 520 162, 554 184" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1" />
+                <path d="M 498 190 C 542 162, 578 86, 616 86 C 652 86, 675 162, 708 190" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1" />
+                <path d="M 520 165 C 555 142, 584 108, 616 108 C 646 108, 668 142, 694 165" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1" />
+
+                <!-- Hero Hot Ambiguity Peak (Mode 3 Trigger) -->
+                <path id="hero-hot-peak" class="wavora-peak-alive" d="M 10 232 C 95 232, 165 34, 246 34 C 322 34, 355 232, 435 232 Z" fill="url(#wavoraHotPeak)" filter="url(#wavoraGlow)" />
+
+                <!-- Sculpted Topographic Contour Lines across the Hot Peak -->
+                <path class="wavora-contour-flow" d="M 45 210 C 120 198, 178 58, 246 58 C 306 58, 344 198, 405 210" fill="none" stroke="rgba(255,255,255,0.58)" stroke-width="1.15" />
+                <path class="wavora-contour-flow" d="M 76 186 C 138 172, 186 82, 246 82 C 298 82, 332 172, 384 186" fill="none" stroke="rgba(255,255,255,0.48)" stroke-width="1.1" />
+                <path class="wavora-contour-flow" d="M 108 160 C 158 146, 195 106, 246 106 C 288 106, 318 146, 360 160" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="1.05" />
+                <path d="M 142 134 C 180 124, 206 126, 246 126 C 276 126, 302 124, 332 134" fill="none" stroke="rgba(255,255,255,0.36)" stroke-width="1" />
+
+                <!-- Climb Trajectory: Now -> Route Mode 3 -->
+                <path d="M 102 172 Q 162 104 214 54" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-dasharray="4 4" class="trace-path-animated" />
+                <line x1="102" y1="172" x2="102" y2="128" stroke="rgba(17,18,20,0.35)" stroke-width="1" />
+                <circle cx="102" cy="172" r="5" fill="#FFFFFF" stroke="#FF7D54" stroke-width="2.5" />
+
+                <line x1="214" y1="54" x2="214" y2="14" stroke="rgba(17,18,20,0.45)" stroke-width="1" />
+                <circle class="wavora-radar-ring" cx="214" cy="54" r="9" fill="none" stroke="#FFFFFF" stroke-width="2" />
+                <circle cx="214" cy="54" r="9" fill="#FFFFFF" />
+                <circle cx="214" cy="54" r="5.5" fill="#111214" />
+
+                <!-- Secondary Peak Stem -->
+                <line x1="468" y1="110" x2="468" y2="76" stroke="rgba(17,18,20,0.28)" stroke-width="1" />
+                <circle cx="468" cy="110" r="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" />
+              </svg>
+
+              <!-- Floating Data Callouts -->
+              <div class="wavora-pin-label" style="left: 11%; top: 36%;">
+                <span class="label-sm" style="color: var(--color-on-surface); font-size: 11px;">Raw msg</span>
+                <span style="font-size: 11px; color: var(--color-on-surface-variant);">30 words</span>
+              </div>
+
+              <div class="wavora-pin-label" style="left: 26%; top: 0;">
+                <span style="font-size: 11.5px; font-weight: 600; color: var(--color-on-surface);">Route Mode 3</span>
+              </div>
+
+              <div class="wavora-pin-label" style="left: 42%; top: 10%;">
+                <span style="font-size: 12px; font-weight: 600; color: var(--color-on-surface);">Vague &amp; missing scope</span>
+                <span class="wavora-pin-stat" id="hero-live-score">87 / 100</span>
+                <span id="hero-live-route" style="font-size: 11px; color: var(--color-on-surface-variant);">Auto-routed to Deep Analyzer</span>
+              </div>
+
+              <div class="wavora-pin-label" style="left: 61%; top: 20%;">
+                <span style="font-size: 11.5px; font-weight: 600; color: var(--color-on-surface);">Clear requests</span>
+                <span style="font-size: 10.5px; color: var(--color-on-surface-variant);">Mode 1 · Local JS</span>
+              </div>
+            </div>
+
+            <!-- 4-Step Animated What / Why / When Reasoning Strip -->
+            <div class="wavora-timeline" id="hero-www-timeline">
+              <button type="button" class="wavora-step is-active-step" data-www-step="0">
+                <span class="wavora-step-time"><span class="wavora-step-dot"></span>01 · Paste</span>
+                <strong class="label-md">Paste message</strong>
+                <span style="font-size: 11.5px; color: var(--color-on-surface-variant);">When: First inquiry arrives</span>
+              </button>
+              <button type="button" class="wavora-step" data-www-step="1">
+                <span class="wavora-step-time"><span class="wavora-step-dot"></span>02 · Meter</span>
+                <strong class="label-md">Score ambiguity</strong>
+                <span style="font-size: 11.5px; color: var(--color-on-surface-variant);">Why: Spot hidden risk</span>
+              </button>
+              <button type="button" class="wavora-step" data-www-step="2">
+                <span class="wavora-step-time"><span class="wavora-step-dot"></span>03 · Clarify</span>
+                <strong class="label-md">Send questions</strong>
+                <span style="font-size: 11.5px; color: var(--color-on-surface-variant);">When: Before quoting</span>
+              </button>
+              <button type="button" class="wavora-step wavora-step--hot" data-www-step="3">
+                <span class="wavora-step-time"><span class="wavora-step-dot"></span>04 · Brief</span>
+                <strong class="label-md">Save &amp; export</strong>
+                <span style="font-size: 11.5px; color: var(--color-on-surface-variant);">Why: Lock agreed scope</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Stacked Two-Tone Ready-to-Brief Bento Deck -->
+          <div class="wavora-deck-wrap" id="hero-3d-stage">
+            <div class="wavora-deck-shadow" aria-hidden="true"></div>
+            <div class="wavora-deck-card" id="hero-visual">
+              <div class="wavora-deck-top">
+                <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+                  <h3>Skip the guesswork.<br>Keep the quotes.</h3>
+                  <span class="status-pill status-pill--confirmed" style="background: rgba(255,255,255,0.88); border-color: rgba(5,150,105,0.35);">Live</span>
+                </div>
+
+                <!-- Interactive Frosted Proofreader Card -->
+                <div class="wavora-mini-device">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;">
+                    <span class="label-sm" style="color: var(--color-on-surface-variant); text-transform: uppercase; letter-spacing: 0.06em; display: inline-flex; align-items: center; gap: 6px;">
+                      <span class="live-beacon" aria-hidden="true"></span>
+                      <span id="hero-stream-label">Live Client Message</span>
+                    </span>
+                    <span id="hero-stream-counts" style="font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--color-on-surface);">3 · 2 · 4</span>
+                  </div>
+                  <p id="hero-stream-msg" style="font-size: 13.5px; line-height: 1.68; color: var(--color-on-surface);">
+                    "Build an
+                    <mark id="hv-phrase-scope" class="phrase-mark phrase-mark--confirmed">e-commerce website</mark>
+                    with <mark class="phrase-mark phrase-mark--confirmed">product pages</mark> and <mark class="phrase-mark phrase-mark--confirmed">online payment</mark>. Make it
+                    <mark id="hv-phrase-modern" class="phrase-mark phrase-mark--unclear">modern</mark>
+                    and finish <mark class="phrase-mark phrase-mark--unclear">ASAP</mark>."<span class="live-cursor" aria-hidden="true"></span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="wavora-deck-bottom">
+                <div class="wavora-seg-tabs" role="tablist" aria-label="Brief state preview">
+                  <button type="button" class="wavora-seg-tab is-active" data-deck-tab="confirmed" role="tab" aria-selected="true">Confirmed (3)</button>
+                  <button type="button" class="wavora-seg-tab" data-deck-tab="unclear" role="tab" aria-selected="false">Unclear (2)</button>
+                  <button type="button" class="wavora-seg-tab" data-deck-tab="missing" role="tab" aria-selected="false">Missing (4)</button>
+                </div>
+
+                <div id="wavora-deck-preview" style="min-height: 54px; display: flex; flex-direction: column; gap: 4px;">
+                  <strong id="wavora-deck-title" class="label-lg" style="color: var(--color-on-surface);">E-commerce storefront &amp; checkout</strong>
+                  <p id="wavora-deck-copy" class="body-md">Linked directly to verbatim client phrases: "e-commerce website", "product pages", "online payment".</p>
+                </div>
+
+                <!-- Animated Live What / Why / When Guide -->
+                <div class="www-guide-box" id="hero-www-box" aria-live="polite">
+                  <div class="www-row">
+                    <span class="www-tag www-tag--what">WHAT</span>
+                    <span id="www-what-text" class="www-val">Paste the raw client email or chat message</span>
+                  </div>
+                  <div class="www-row">
+                    <span class="www-tag www-tag--why">WHY</span>
+                    <span id="www-why-text" class="www-val">Separates verified facts from vague assumptions</span>
+                  </div>
+                  <div class="www-row">
+                    <span class="www-tag www-tag--when">WHEN</span>
+                    <span id="www-when-text" class="www-val">Right when a new client inquiry arrives</span>
+                  </div>
+                </div>
+
+                <div class="wavora-deck-actions">
+                  <a href="workspace.html" class="btn btn-primary" style="width: 100%;">
+                    <span>Open Workspace</span>
+                    <i data-lucide="arrow-right" class="icon-sm" aria-hidden="true"></i>
+                  </a>
+                  <a href="brief.html" class="btn btn-secondary" style="background: #DBE2E9; color: #343434; border-color: rgba(59,68,75,0.16);">
+                    <span>Brief</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="section-band section-band--tinted">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">How It Works</span>
+          <h2 class="headline-lg">From vague message to honest brief in three steps.</h2>
+          <p class="body-lg">
+            No account setup required. Paste a single client request and walk away with a clear scope document and prioritised questions.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="paper-card card-3d-hover reveal">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+              <span class="step-icon-box" aria-hidden="true">
+                <i data-lucide="clipboard-paste" class="icon-md"></i>
+              </span>
+              <h3 class="headline-md">1. Paste</h3>
+            </div>
+            <p class="body-md">
+              Drop in any raw client email, WhatsApp note, Slack message, or call summary. Your original wording stays intact alongside the review.
+            </p>
+          </article>
+
+          <article class="paper-card card-3d-hover reveal reveal-delay-1">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+              <span class="step-icon-box" aria-hidden="true">
+                <i data-lucide="file-search" class="icon-md"></i>
+              </span>
+              <h3 class="headline-md">2. Review</h3>
+            </div>
+            <p class="body-md">
+              Check confirmed requirements with direct quotes, click unclear words like "modern" or "ASAP", and see what details are still missing.
+            </p>
+          </article>
+
+          <article class="paper-card card-3d-hover reveal reveal-delay-2">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+              <span class="step-icon-box" aria-hidden="true">
+                <i data-lucide="send" class="icon-md"></i>
+              </span>
+              <h3 class="headline-md">3. Clarify &amp; Export</h3>
+            </div>
+            <p class="body-md">
+              Copy prioritised client questions in one click, edit the brief with unresolved items marked "To be confirmed", save to the database, or export to PDF.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Features Section (Stitch Mini UI Previews) -->
+    <section id="features" class="section-band">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Core Features</span>
+          <h2 class="headline-lg">Clear tools for reviewing client requests.</h2>
+          <p class="body-lg">
+            Focused tools help freelancers and small teams clarify pages, budgets, and deadlines before starting work.
+          </p>
+        </div>
+
+        <div class="bento-showcase">
+          <!-- Feature 1: Evidence Trace (Wide) -->
+          <article class="bento-card bento-span-7 card-3d-hover reveal">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                <h3 class="headline-md">Evidence Trace &amp; Quote Verification</h3>
+                <span class="mono-badge">ZERO ASSUMPTIONS</span>
+              </div>
+              <p class="body-md">
+                Hover or click any requirement card to trace it directly to the client's verbatim quote. AI-extracted quotes are verified against the source text automatically.
+              </p>
+            </div>
+            <div class="mini-preview">
+              <div class="mini-preview-box">
+                "...with <mark class="phrase-mark phrase-mark--confirmed">product pages and online payment</mark>."
+              </div>
+              <div style="display: flex; justify-content: center; color: var(--color-primary);" aria-hidden="true">
+                <i data-lucide="arrow-down" class="icon-sm"></i>
+              </div>
+              <div class="mini-preview-box mini-preview-box--accent" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                <span class="label-md">Requested features</span>
+                <span class="status-pill status-pill--confirmed">Confirmed · Verified</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Feature 2: Ambiguity Meter (5 Cols) -->
+          <article class="bento-card bento-span-5 card-3d-hover reveal reveal-delay-1">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                <h3 class="headline-md">Ambiguity Meter</h3>
+                <span class="mono-badge" style="color: var(--color-primary);">3 MODES</span>
+              </div>
+              <p class="body-md">
+                Scores vague terms and missing scoping anchors from 0 to 100 and routes automatically between Local JS, Mode 2 Standard, and Mode 3 Deep Analyzer.
+              </p>
+            </div>
+            <div class="mini-preview" style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                <span class="status-pill status-pill--missing">Level 3 · High Ambiguity</span>
+                <span class="label-md tabular-nums" style="font-family: var(--font-mono); font-weight: 700;">87 / 100</span>
+              </div>
+              <div class="readiness-track" style="height: 8px;"><div class="ambiguity-meter-fill" data-level="3" style="width: 87%;"></div></div>
+              <div class="ambiguity-thresholds">
+                <span data-zone="1">0–30 M1</span>
+                <span data-zone="2">31–65 M2</span>
+                <span data-zone="3">66–100 M3</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Feature 3: Vague Word Lens -->
+          <article class="bento-card bento-span-6 card-3d-hover reveal">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <h3 class="headline-md">Vague Word Lens</h3>
+              <p class="body-md">
+                Click subjective words like "modern", "simple", or "ASAP" to inspect delivery risk and copy a ready client question.
+              </p>
+            </div>
+            <div class="mini-preview">
+              <div style="font-size: 13px; color: var(--color-on-surface);">
+                "We need a <span class="phrase-mark phrase-mark--unclear">modern</span> website"
+              </div>
+              <div class="mini-preview-box mini-preview-box--accent" style="display: flex; flex-direction: column; gap: 4px;">
+                <span class="label-sm" style="color: var(--color-primary);">Ready client question</span>
+                <p style="font-size: 13px; color: var(--color-on-surface);">"Can you share 2–3 sites whose style you like?"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Feature 4: Close the Gap -->
+          <article class="bento-card bento-span-6 card-3d-hover reveal reveal-delay-1">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <h3 class="headline-md">Close the Gap &amp; Sync</h3>
+              <p class="body-md">
+                Record the client's reply directly on any Unclear or Missing card. It flips to Confirmed, updates your brief, and saves to the database.
+              </p>
+            </div>
+            <div class="mini-preview">
+              <div class="mini-preview-box" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                <span class="label-md">Launch timeline</span>
+                <span class="status-pill status-pill--confirmed">Confirmed</span>
+              </div>
+              <div class="mini-preview-box" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                <span style="font-size: 13px;">May 15 before launch</span>
+                <span class="status-pill status-pill--answer">Client answer</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Secondary Feature Highlight Row -->
+        <div class="grid-2" style="margin-top: 24px;">
+          <article class="paper-card paper-card--tinted card-3d-hover reveal" style="display: flex; gap: 16px; align-items: flex-start;">
+            <span class="step-icon-box" aria-hidden="true">
+              <i data-lucide="file-edit" class="icon-md"></i>
+            </span>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <h3 class="title-lg">Editable Brief &amp; Deliverables Checklist</h3>
+              <p class="body-md">
+                Only explicitly confirmed scope enters your deliverables commitments. Everything unresolved stays clearly tagged <strong>"To be confirmed"</strong>, and prints cleanly to PDF.
+              </p>
+            </div>
+          </article>
+
+          <article class="paper-card paper-card--tinted card-3d-hover reveal reveal-delay-1" style="display: flex; gap: 16px; align-items: flex-start;">
+            <span class="step-icon-box" aria-hidden="true">
+              <i data-lucide="message-square-warning" class="icon-md"></i>
+            </span>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <h3 class="title-lg">Prioritised Client Questions</h3>
+              <p class="body-md">
+                Questions are ranked High, Medium, and Low with clear context. Copy a single question or assemble a polite client follow-up message in seconds.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="section-band section-band--tinted">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Why BriefReady</span>
+          <h2 class="headline-lg">Built for freelancers and small teams planning client work.</h2>
+        </div>
+
+        <div class="grid-4">
+          <article class="benefit-card card-3d-hover reveal">
+            <i data-lucide="alert-triangle" class="icon-md" style="color: var(--color-unclear);" aria-hidden="true"></i>
+            <h3 class="title-md">Prevent misunderstandings</h3>
+            <p class="body-md">Spot missing details about pages, content, and deadlines before starting development.</p>
+          </article>
+
+          <article class="benefit-card card-3d-hover reveal reveal-delay-1">
+            <i data-lucide="check-check" class="icon-md" style="color: var(--color-confirmed);" aria-hidden="true"></i>
+            <h3 class="title-md">Plan with clarity</h3>
+            <p class="body-md">See clearly what is agreed upon versus what still needs a client answer before quoting.</p>
+          </article>
+
+          <article class="benefit-card card-3d-hover reveal reveal-delay-2">
+            <i data-lucide="clock-3" class="icon-md" style="color: var(--color-primary);" aria-hidden="true"></i>
+            <h3 class="title-md">Simpler client follow-ups</h3>
+            <p class="body-md">Send one organised, prioritised list of questions instead of scattered follow-up messages.</p>
+          </article>
+
+          <article class="benefit-card card-3d-hover reveal reveal-delay-3">
+            <i data-lucide="database" class="icon-md" style="color: var(--color-on-surface);" aria-hidden="true"></i>
+            <h3 class="title-md">Saved to database</h3>
+            <p class="body-md">Keep your drafts and project briefs synced to the Firebase database so you can continue anytime.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section-band">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">FAQ</span>
+          <h2 class="headline-lg">Common questions before you start.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-summary">How does the Ambiguity Meter choose an analysis mode?</summary>
+            <p class="body-md faq-answer">
+              In Auto mode, BriefReady scores your message for vague terms, missing scoping anchors (like budget, timeline, or hosting), and complex features. Clear requests run locally in Mode 1, moderate requests use Mode 2 (Local JS + Gemini), and high-ambiguity requests route to Mode 3 (Deep Analyzer with quote verification and part-by-part breakdown).
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">Do I need to create an account to save projects?</summary>
+            <p class="body-md faq-answer">
+              No sign-up form is needed. BriefReady automatically assigns a private anonymous session via Firebase Anonymous Authentication so your saved projects sync to the database when you click <strong>Save Project</strong>.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">Does BriefReady ever invent missing requirements?</summary>
+            <p class="body-md faq-answer">
+              No. Confirmed items are linked to verbatim quotes from the client's message, and AI-suggested quotes are verified against the original text. Anything not stated stays clearly marked as <strong>Missing</strong> or <strong>To be confirmed</strong>.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">Can I export the final project brief?</summary>
+            <p class="body-md faq-answer">
+              Yes. Open the Editable Brief to adjust any section, copy the full brief to your clipboard, or print/export it cleanly to PDF.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="section-band">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <span class="label-md" style="color: #A5B4FC; text-transform: uppercase; letter-spacing: 0.08em;">Ready to review a request?</span>
+            <h2 class="headline-lg">Turn your next vague client message into a clear brief.</h2>
+            <p class="body-lg">
+              Try one of our realistic sample requests or paste your own message right now—no sign-up required.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <a href="workspace.html" class="btn btn-inverse btn-lg">
+              <span>Create Your Brief</span>
+              <i data-lucide="arrow-right" class="icon-md" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <span class="brand-mark" style="width: 28px; height: 28px;" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 28 28" fill="none">
+              <rect x="4" y="4" width="20" height="20" rx="2.5" transform="rotate(-4 14 14)" fill="#F4F2EA"/>
+              <path d="M9.5 14.5l3.1 3.3 6.4-7.2" stroke="#4338CA" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <strong class="brand-name" style="font-size: 1rem;">BriefReady<svg class="brand-check" style="width:13px;height:13px;" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4.2 8.5-9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></strong>
+          <span style="color: var(--color-outline-variant);" aria-hidden="true">—</span>
+          <span class="body-md">© 2026 BriefReady. Honest project briefs from messy client messages.</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="workspace.html" class="nav-link">Workspace</a>
+          <a href="brief.html" class="nav-link">Editable Brief</a>
+          <a href="team.html" class="nav-link">Team</a>
+          <a href="terms.html" class="nav-link">Terms</a>
+          <a href="privacy.html" class="nav-link">Privacy</a>
+          <button type="button" class="nav-link footer-cookie-btn" data-open-cookie-settings>Cookie Settings</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="scripts/firebase-config.js" defer></script>
+  <script src="scripts/firebase-mapper.js" defer></script>
+  <script src="scripts/project-storage.js" defer></script>
+  <script type="module" src="scripts/firebase-sync.js"></script>
+  <script src="scripts/request-analyzer.js" defer></script>
+  <script src="scripts/client-questions.js" defer></script>
+  <script src="scripts/navigation.js?v=3" defer></script>
+  <script src="scripts/cookie-consent.js" defer></script>
+  <script src="scripts/ui-fx.js" defer></script>
+  <script src="scripts/guided-tour-config.js?v=1" defer></script>
+  <script src="scripts/guided-tour.js?v=1" defer></script>
+  <script src="scripts/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+/* ==========================================================================
+   BriefReady — Curated Architectural Gray × High-Contrast Signal System
+   Anchor (#3E424B) · Marengo (#4C5866) · Chrome (#DBE2E9) · Platinum (#E5E4E2)
+   ========================================================================== */
+
+:root {
+  /* Focal Signal & High-Contrast Anchors */
+  --color-primary: #3E424B;           /* Anchor */
+  --color-primary-accent: #4C5866;    /* Marengo */
+  --color-primary-magenta: #E91E78;
+  --color-primary-coral: #FF6B4A;
+  --color-primary-bright: #777696;    /* Rhythm */
+  --color-primary-violet: #7E7D9C;    /* Flint */
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #353839; /* Onyx */
+  --color-on-primary-container: #FFFFFF;
+  --color-primary-tint: #DBE2E9;      /* Chrome */
+  --color-secondary: #4C5866;         /* Marengo */
+  --color-secondary-container: #BEC3C6; /* Ice Gray */
+
+  /* Platinum / Chrome Canvas & Pure White Elevated Cards */
+  --color-background: #E5E4E2;        /* Platinum */
+  --color-surface: #E5E4E2;           /* Platinum */
+  --color-surface-dim: #D5D5CD;       /* Gray Owl */
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F1F3F5;
+  --color-surface-container: #DBE2E9; /* Chrome */
+  --color-surface-container-high: #BEC3C6; /* Ice Gray */
+  --color-surface-container-highest: #9897A9; /* Coin */
+
+  --color-on-surface: #232629;        /* Deep Jet */
+  --color-on-surface-variant: #4C5866; /* Marengo — crisp secondary contrast */
+  --color-outline: #666A6D;           /* Nevada */
+  --color-outline-variant: rgba(59, 68, 75, 0.16); /* Arsenic hairline */
+  --color-inverse-surface: #353839;   /* Onyx */
+  --color-inverse-on-surface: #F4F5F6;
+
+  /* Semantic Three-State Status Palette */
+  --color-confirmed: #059669;
+  --color-on-confirmed: #FFFFFF;
+  --color-confirmed-container: #D1FAE5;
+  --color-on-confirmed-container: #064E3B;
+  --color-confirmed-tint: #ECFDF5;
+
+  --color-unclear: #D97706;
+  --color-on-unclear: #FFFFFF;
+  --color-unclear-container: #FEF3C7;
+  --color-on-unclear-container: #78350F;
+  --color-unclear-tint: #FFFBEB;
+
+  --color-missing: #E91E78;
+  --color-on-missing: #FFFFFF;
+  --color-missing-container: #FCE7F3;
+  --color-on-missing-container: #831843;
+  --color-missing-tint: #FDF2F8;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-display-lg: clamp(2.35rem, 1.65rem + 2.5vw, 3.45rem);
+  --text-headline-lg: clamp(1.65rem, 1.3rem + 1.25vw, 2.25rem);
+  --text-headline-md: clamp(1.2rem, 1.1rem + 0.45vw, 1.4rem);
+  --text-title-lg: 1.125rem;
+  --text-title-md: 1rem;
+  --text-body-lg: 1.03rem;
+  --text-body-md: 0.875rem;
+  --text-label-lg: 0.875rem;
+  --text-label-md: 0.75rem;
+  --text-label-sm: 0.75rem;
+
+  /* Spacing Scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
+  --space-4xl: 64px;
+
+  --container-max: 1300px;
+  --container-narrow: 920px;
+  --page-margin: clamp(16px, 3vw, 32px);
+
+  /* Generous Radii */
+  --radius-sm: 8px;
+  --radius-default: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-full: 9999px;
+
+  /* Crisp Charcoal-Tinted Depth Shadows */
+  --shadow-xs: 0 2px 6px rgba(52, 52, 52, 0.06);
+  --shadow-sm: 0 6px 18px -4px rgba(53, 56, 57, 0.1), 0 1px 3px rgba(52, 52, 52, 0.05);
+  --shadow-md: 0 16px 38px -8px rgba(53, 56, 57, 0.14), 0 2px 8px rgba(52, 52, 52, 0.06);
+  --shadow-lg: 0 24px 56px -12px rgba(53, 56, 57, 0.2), 0 4px 14px rgba(52, 52, 52, 0.08);
+  --shadow-3d: 0 28px 64px -14px rgba(53, 56, 57, 0.22), 0 4px 16px rgba(52, 52, 52, 0.08);
+  --shadow-glow: 0 14px 34px -8px rgba(233, 30, 120, 0.28);
+
+  /* Motion Curves */
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-medium: 340ms;
+  --dur-slow: 560ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1.12, 0.36, 1);
+}

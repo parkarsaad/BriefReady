@@ -1,0 +1,502 @@
+/* ==========================================================================
+   BriefReady — Kinetic Motion System, 3D Stage & Spotlight Shaders
+   Hardware-accelerated, silky smooth, and respects prefers-reduced-motion
+   ========================================================================== */
+
+/* Top Scroll Telemetry Hairline */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  z-index: 120;
+  background: linear-gradient(90deg, #4F46E5 0%, #7C3AED 50%, #059669 100%);
+  box-shadow: 0 0 10px rgba(79, 70, 229, 0.45);
+  pointer-events: none;
+  transition: width 60ms linear;
+}
+
+/* 3D Hero Stage */
+.hero-3d-stage {
+  perspective: 1400px;
+  position: relative;
+  padding: 18px 10px 30px;
+}
+
+/* Frosted Layered Depth Sheet */
+.hero-depth-sheet {
+  position: absolute;
+  inset: 28px 16px 10px 22px;
+  background: linear-gradient(135deg, rgba(238, 242, 255, 0.9) 0%, rgba(255, 255, 255, 0.75) 100%);
+  border: 1px solid rgba(79, 70, 229, 0.16);
+  border-radius: var(--radius-xl);
+  transform: rotate(-1.8deg) translateY(10px);
+  box-shadow: var(--shadow-sm);
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 420ms var(--ease-spring);
+}
+
+.hero-3d-stage:hover .hero-depth-sheet {
+  transform: rotate(-2.8deg) translateY(16px) scale(1.01);
+}
+
+/* Primary 3D Floating Command Proofreader Card */
+.hero-doc-card {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 251, 255, 0.96) 100%);
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-3d), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 1.4deg)) rotateY(var(--tilt-y, -2.2deg));
+  transition: transform 280ms var(--ease-out), box-shadow 280ms var(--ease-out), border-color 220ms var(--ease-out);
+  animation: gentleFloat 7.5s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.hero-doc-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(480px circle at var(--mx, 70%) var(--my, 20%), rgba(79, 70, 229, 0.065), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-3d-stage:hover .hero-doc-card {
+  animation-play-state: paused;
+  border-color: rgba(79, 70, 229, 0.35);
+  box-shadow: 0 28px 64px -14px rgba(15, 23, 42, 0.2), 0 6px 18px rgba(79, 70, 229, 0.1);
+}
+
+/* Subtle scanning beam across hero message preview */
+.hero-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(79, 70, 229, 0.45) 50%, transparent 100%);
+  box-shadow: 0 0 12px rgba(79, 70, 229, 0.3);
+  pointer-events: none;
+  z-index: 1;
+  animation: scanBeam 5.5s ease-in-out infinite;
+}
+
+/* Floating Telemetry Pill */
+.hero-floating-tag {
+  position: absolute;
+  right: 24px;
+  bottom: 2px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-full);
+  background: rgba(11, 16, 33, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(99, 102, 241, 0.45);
+  box-shadow: 0 12px 28px -6px rgba(11, 16, 33, 0.35);
+  font-size: 12px;
+  font-weight: 600;
+  color: #FFFFFF;
+  transform: translateZ(28px);
+  animation: tagFloat 5.5s ease-in-out infinite;
+}
+
+/* Ambient Aurora Mesh Drift */
+.ambient-paper-glow {
+  position: absolute;
+  top: -140px;
+  right: -100px;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(79, 70, 229, 0.12) 0%, rgba(124, 58, 237, 0.06) 45%, transparent 72%);
+  filter: blur(20px);
+  pointer-events: none;
+  z-index: 0;
+  animation: ambientDrift 16s ease-in-out infinite alternate;
+}
+
+.ambient-paper-glow--left {
+  top: 20%;
+  left: -180px;
+  right: auto;
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(5, 150, 105, 0.08) 0%, rgba(79, 70, 229, 0.04) 50%, transparent 72%);
+  animation-delay: -5s;
+}
+
+/* Cursor-Tracked Spotlight + 3D Magnetic Cards */
+.spotlight-surface {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 280ms var(--ease-spring),
+              box-shadow 260ms var(--ease-out),
+              border-color 200ms var(--ease-out);
+  will-change: transform;
+}
+
+.spotlight-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(79, 70, 229, 0.085), transparent 65%);
+  opacity: 0;
+  transition: opacity 240ms var(--ease-out);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.spotlight-surface:hover::after {
+  opacity: 1;
+}
+
+.spotlight-surface > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Interactive 3D Lift for Cards */
+.card-3d-hover {
+  transition: transform 280ms var(--ease-spring),
+              box-shadow 260ms var(--ease-out),
+              border-color 200ms var(--ease-out);
+  will-change: transform;
+}
+
+.card-3d-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md), 0 0 0 1px rgba(79, 70, 229, 0.14);
+  border-color: rgba(79, 70, 229, 0.38);
+}
+
+/* Specular Shimmer on Primary Buttons */
+.btn-primary,
+.btn-inverse {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after,
+.btn-inverse::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  transition: left 550ms var(--ease-out);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after,
+.btn-inverse:hover::after {
+  left: 150%;
+}
+
+/* Live Pulse Beacon */
+.live-beacon {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--color-confirmed);
+  box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.6);
+  animation: beaconPulse 2.2s infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px) scale(0.985);
+  transition: opacity 520ms var(--ease-out), transform 520ms var(--ease-spring);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.reveal-delay-1 { transition-delay: 80ms; }
+.reveal-delay-2 { transition-delay: 160ms; }
+.reveal-delay-3 { transition-delay: 240ms; }
+
+/* Staggered Analysis Results Entrance */
+.stagger-in {
+  animation: cardRise 340ms var(--ease-spring) backwards;
+  animation-delay: var(--stagger-delay, 0ms);
+}
+
+/* Phrase Highlight Sweep */
+.phrase-sweep {
+  animation: phraseSweep 320ms var(--ease-out) both;
+  animation-delay: var(--sweep-delay, 0ms);
+}
+
+/* Shimmering Analysis Loading Bar */
+.loading-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #4F46E5 0%, #7C3AED 50%, #4F46E5 100%);
+  background-size: 200% 100%;
+  border-radius: var(--radius-full);
+  animation: loadingSweep 700ms var(--ease-out) forwards, shimmerFlow 1.4s linear infinite;
+}
+
+/* Evidence Connector Line Draw */
+.trace-path-animated {
+  stroke-dasharray: 6 4;
+  animation: dashFlow 16s linear infinite;
+}
+
+/* Popover Surface Enter */
+.surface-enter {
+  animation: surfaceEnter 220ms var(--ease-spring) both;
+}
+
+/* Keyframes */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: rotateX(var(--tilt-x, 1.4deg)) rotateY(var(--tilt-y, -2.2deg)) translateY(0px);
+  }
+  50% {
+    transform: rotateX(var(--tilt-x, 1.4deg)) rotateY(var(--tilt-y, -2.2deg)) translateY(-7px);
+  }
+}
+
+@keyframes tagFloat {
+  0%, 100% {
+    transform: translateZ(28px) translateY(0px);
+  }
+  50% {
+    transform: translateZ(28px) translateY(-5px);
+  }
+}
+
+@keyframes ambientDrift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(-32px, 24px) scale(1.08);
+  }
+}
+
+@keyframes scanBeam {
+  0%, 100% {
+    top: 8%;
+    opacity: 0;
+  }
+  12%, 88% {
+    opacity: 0.75;
+  }
+  50% {
+    top: 90%;
+  }
+}
+
+@keyframes beaconPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(5, 150, 105, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(5, 150, 105, 0);
+  }
+}
+
+@keyframes cardRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes phraseSweep {
+  from {
+    opacity: 0.25;
+    filter: brightness(0.95);
+  }
+  to {
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+@keyframes surfaceEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes loadingSweep {
+  0% { width: 10%; }
+  65% { width: 84%; }
+  100% { width: 100%; }
+}
+
+@keyframes shimmerFlow {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -200;
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes spinIcon {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-icon {
+  animation: spinIcon 0.9s linear infinite;
+}
+
+/* Living Wavora Topographic Peak, Radar Rings & Contour Flow */
+.wavora-peak-alive {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: peakBreathe 4.8s ease-in-out infinite;
+}
+
+.wavora-contour-flow {
+  stroke-dasharray: 8 4;
+  animation: contourDrift 14s linear infinite;
+}
+
+.wavora-radar-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radarRing 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.wavora-live-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(17, 18, 20, 0.08);
+  box-shadow: 0 6px 20px -6px rgba(17, 18, 20, 0.1);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-on-surface);
+  animation: surfaceEnter 420ms var(--ease-spring) both;
+}
+
+.live-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 14px;
+  background-color: #E91E78;
+  margin-left: 3px;
+  vertical-align: middle;
+  animation: cursorBlink 1s steps(2, start) infinite;
+}
+
+.message-swap-in {
+  animation: messageSwapIn 380ms var(--ease-spring) both;
+}
+
+@keyframes peakBreathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.045); }
+}
+
+@keyframes contourDrift {
+  to { stroke-dashoffset: -120; }
+}
+
+@keyframes radarRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes messageSwapIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reduced Motion Accessibility Guard */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-doc-card {
+    transform: none !important;
+  }
+
+  .hero-scan-line {
+    display: none;
+  }
+}

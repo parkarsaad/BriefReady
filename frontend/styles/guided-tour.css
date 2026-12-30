@@ -1,0 +1,411 @@
+/* ==========================================================================
+   BriefReady — Interactive Website Guided Tour Styles (Scoped to .gt-*)
+   Injected only when loaded; renders zero visible UI while tour is inactive.
+   ========================================================================== */
+
+.gt-spotlight {
+  position: fixed;
+  z-index: 9990;
+  border-radius: 12px;
+  border: 2px solid #4338CA;
+  box-shadow:
+    0 0 0 9999px rgba(15, 23, 42, 0.56),
+    0 0 0 5px rgba(67, 56, 202, 0.22),
+    0 18px 40px -12px rgba(15, 23, 42, 0.35);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    top 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    left 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease;
+}
+
+.gt-spotlight.is-visible {
+  opacity: 1;
+}
+
+.gt-spotlight.is-dim-only {
+  border-color: transparent;
+  box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.58);
+}
+
+.gt-spotlight.is-paused {
+  border-color: #D97706;
+  box-shadow:
+    0 0 0 9999px rgba(15, 23, 42, 0.36),
+    0 0 0 5px rgba(217, 119, 6, 0.2);
+}
+
+/* Explanation Panel */
+.gt-panel {
+  position: fixed;
+  z-index: 9995;
+  width: min(390px, calc(100vw - 24px));
+  max-height: calc(100vh - 28px);
+  overflow-y: auto;
+  background: #FFFFFF;
+  color: var(--color-on-surface, #111214);
+  border: 1px solid rgba(59, 68, 75, 0.16);
+  border-radius: 16px;
+  padding: 18px 20px 16px;
+  box-shadow:
+    0 24px 56px -16px rgba(15, 23, 42, 0.34),
+    0 2px 8px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  transition:
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    top 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    left 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gt-panel.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.gt-panel.is-exiting {
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+}
+
+.gt-panel.is-centered {
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -48%) scale(0.97);
+  width: min(440px, calc(100vw - 28px));
+}
+
+.gt-panel.is-centered.is-visible {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.gt-panel.is-centered.is-exiting {
+  transform: translate(-50%, -48%) scale(0.96);
+}
+
+/* Header & Progress */
+.gt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gt-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.gt-step-label {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #4338CA;
+  background: #EEF2FF;
+  border: 1px solid rgba(67, 56, 202, 0.16);
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.gt-page-chip {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant, #4B5563);
+  background: #F3F4F6;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.gt-paused-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #92400E;
+  background: #FEF3C7;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.gt-exit-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--color-on-surface-variant, #4B5563);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.gt-exit-icon:hover {
+  background: #F3F4F6;
+  color: #111214;
+}
+
+.gt-progress-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: #E5E7EB;
+  overflow: hidden;
+}
+
+.gt-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4338CA 0%, #6366F1 100%);
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Title & Copy */
+.gt-title {
+  margin: 0;
+  font-family: var(--font-display, var(--font-sans, sans-serif));
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: #111214;
+}
+
+.gt-summary {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #374151;
+  min-height: 42px;
+}
+
+.gt-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 13px;
+  margin-left: 2px;
+  background: #4338CA;
+  vertical-align: -2px;
+  border-radius: 1px;
+  animation: gtBlink 900ms steps(2, start) infinite;
+}
+
+@keyframes gtBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.gt-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px solid rgba(59, 68, 75, 0.1);
+}
+
+.gt-detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gt-detail-label {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #4338CA;
+}
+
+.gt-detail-text {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #374151;
+}
+
+.gt-hint {
+  margin: 0;
+  font-size: 11.5px;
+  color: #6B7280;
+}
+
+/* Controls */
+.gt-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(59, 68, 75, 0.1);
+}
+
+.gt-controls-primary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gt-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gt-controls-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.gt-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.gt-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.gt-btn--primary {
+  background: #4338CA;
+  color: #FFFFFF;
+}
+
+.gt-btn--primary:hover:not(:disabled) {
+  background: #3730A3;
+}
+
+.gt-btn--secondary {
+  background: #F3F4F6;
+  color: #1F2937;
+  border-color: rgba(59, 68, 75, 0.14);
+}
+
+.gt-btn--secondary:hover:not(:disabled) {
+  background: #E5E7EB;
+}
+
+.gt-btn--ghost {
+  background: transparent;
+  color: #4B5563;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.gt-btn--ghost:hover:not(:disabled) {
+  background: #F3F4F6;
+  color: #111214;
+}
+
+.gt-btn--danger {
+  color: #B91C1C;
+}
+
+.gt-btn--danger:hover:not(:disabled) {
+  background: #FEF2F2;
+  color: #991B1B;
+}
+
+/* Completion Screen */
+.gt-complete-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #ECFDF5;
+  color: #059669;
+  border: 1px solid rgba(5, 150, 105, 0.2);
+}
+
+.gt-complete-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.gt-complete-actions {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  padding-top: 4px;
+}
+
+/* Highlighted real element gentle elevation marker */
+.gt-active-target {
+  scroll-margin-top: 96px;
+  scroll-margin-bottom: 96px;
+}
+
+/* Subtle header entry-point button tweak on narrow screens */
+.gt-launch-btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .gt-panel {
+    width: calc(100vw - 20px);
+    padding: 15px 16px 14px;
+    border-radius: 14px;
+  }
+
+  .gt-btn {
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  .gt-controls-primary {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gt-spotlight,
+  .gt-panel,
+  .gt-progress-fill,
+  .gt-btn {
+    transition: none !important;
+  }
+
+  .gt-cursor {
+    animation: none !important;
+    display: none;
+  }
+}

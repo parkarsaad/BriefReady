@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BriefReady Privacy &amp; Cookie Policy — How project data, Firebase anonymous auth, and cookies/storage are handled.">
+  <title>Privacy &amp; Cookie Policy — BriefReady</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234338CA'/%3E%3Crect x='6' y='6' width='20' height='20' rx='2.5' transform='rotate(-4 16 16)' fill='%23F4F2EA'/%3E%3Cpath d='M11 16.5l3.2 3.4 6.8-7.4' fill='none' stroke='%234338CA' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/colors-and-fonts.css">
+  <link rel="stylesheet" href="styles/main.css?v=3">
+  <link rel="stylesheet" href="styles/components.css?v=5">
+  <link rel="stylesheet" href="styles/guided-tour.css?v=1">
+  <link rel="stylesheet" href="styles/animations.css">
+  <link rel="stylesheet" href="styles/responsive.css?v=3">
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body data-page="legal">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand-link" aria-label="BriefReady Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+              <rect x="4" y="4" width="20" height="20" rx="2.5" transform="rotate(-4 14 14)" fill="#F4F2EA"/>
+              <path d="M9.5 14.5l3.1 3.3 6.4-7.2" stroke="#4338CA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">BriefReady<svg class="brand-check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4.2 8.5-9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </div>
+
+      <nav class="nav-toggle-bar nav-toggle-bar--desktop-only" aria-label="Legal navigation">
+        <a href="index.html" class="nav-toggle-item">Home</a>
+        <a href="terms.html" class="nav-toggle-item">Terms &amp; Conditions</a>
+        <a href="privacy.html" class="nav-toggle-item is-active" aria-current="page">Privacy &amp; Cookies</a>
+        <a href="team.html" class="nav-toggle-item">Team</a>
+      </nav>
+
+      <div class="header-actions header-actions--desktop">
+        <a href="brief.html" class="btn btn-editor-highlight btn-sm">
+          <i data-lucide="file-edit" class="icon-sm" aria-hidden="true"></i>
+          <span>Brief Editor</span>
+        </a>
+        <a href="workspace.html" class="btn btn-primary btn-sm">
+          <span>Open Workspace</span>
+          <i data-lucide="arrow-right" class="icon-sm" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+        <i data-lucide="menu" class="icon-md" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="workspace.html" class="nav-link">Workspace</a>
+      <a href="brief.html" class="nav-link">Editable Brief</a>
+      <a href="team.html" class="nav-link">Team</a>
+      <a href="terms.html" class="nav-link">Terms &amp; Conditions</a>
+      <a href="privacy.html" class="nav-link active">Privacy &amp; Cookies</a>
+    </nav>
+  </header>
+
+  <main class="container section-band" style="max-width: 860px;">
+    <article class="paper-card legal-doc">
+      <div class="legal-doc-header">
+        <span class="section-kicker">Privacy &amp; Cookies</span>
+        <h1 class="headline-lg">Privacy &amp; Cookie Policy</h1>
+        <p class="body-md">Last updated: December 30, 2026</p>
+      </div>
+
+      <section class="legal-section">
+        <h2 class="title-lg">1. Data We Store</h2>
+        <p class="body-md">
+          BriefReady uses Firebase Anonymous Authentication to assign a unique, pseudonymous user ID (`uid`) when you visit the app—no email address or password is required. When you click <strong>Save Project</strong> or <strong>Save</strong>, your project title, original request text, requirement items, client replies, and brief drafts are stored in Firebase Firestore under your `uid`.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2 class="title-lg">2. AI Analysis Data Flow</h2>
+        <p class="body-md">
+          When you run Mode 1 (Local JS), your text stays in your browser. When you run Auto (for moderate/high ambiguity requests), Mode 2, or Mode 3, the request text is sent to the BriefReady backend and Google Gemini API solely to generate the analysis response.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2 class="title-lg">3. Cookies &amp; Browser Storage</h2>
+        <p class="body-md">
+          We use essential browser storage (`localStorage` and IndexedDB via Firebase Auth) to keep your anonymous session active, remember your cookie consent choice, and cache active workspace drafts. Preference storage (such as remembering your selected analysis mode) can be toggled anytime via <strong>Cookie Settings</strong> in the footer.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2 class="title-lg">4. Deleting Your Data</h2>
+        <p class="body-md">
+          You can delete any saved project at any time using the trash icon in the <strong>Recent Projects</strong> or <strong>Saved Briefs</strong> sidebar, which removes the project and its subcollections from Firestore.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <strong style="font-family: var(--font-display); font-size: 1rem;">BriefReady</strong>
+          <span style="color: var(--color-outline-variant);" aria-hidden="true">·</span>
+          <span class="body-md">© 2026 BriefReady. Honest project briefs from client messages.</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="workspace.html" class="nav-link">Workspace</a>
+          <a href="brief.html" class="nav-link">Editable Brief</a>
+          <a href="team.html" class="nav-link">Team</a>
+          <a href="terms.html" class="nav-link">Terms</a>
+          <a href="privacy.html" class="nav-link active">Privacy</a>
+          <button type="button" class="nav-link footer-cookie-btn" data-open-cookie-settings>Cookie Settings</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="scripts/navigation.js?v=3" defer></script>
+  <script src="scripts/cookie-consent.js" defer></script>
+  <script src="scripts/ui-fx.js" defer></script>
+  <script src="scripts/guided-tour-config.js?v=1" defer></script>
+  <script src="scripts/guided-tour.js?v=1" defer></script>
+</body>
+</html>
